@@ -12,9 +12,19 @@ export HOST="0.0.0.0"
 export PORT="${PORT:-8000}"
 export UVICORN_HOST="$HOST"
 export UVICORN_PORT="$PORT"
-export SQLALCHEMY_DATABASE_URL="${SQLALCHEMY_DATABASE_URL:-sqlite:////var/lib/marzban/db.sqlite3}"
+DATA_DIR="${RAILWAY_VOLUME_MOUNT_PATH:-/var/lib/marzban}"
+mkdir -p "$DATA_DIR"
+case "${SQLALCHEMY_DATABASE_URL:-}" in
+    ""|sqlite:////code/db.sqlite3|sqlite:////var/lib/marzban/db.sqlite3)
+        export SQLALCHEMY_DATABASE_URL="sqlite:///${DATA_DIR%/}/db.sqlite3"
+        ;;
+esac
 
 echo "==> [railway] Marzban panel starting on ${HOST}:${PORT}"
+echo "==> [railway] Database: ${SQLALCHEMY_DATABASE_URL}"
+echo "==> [railway] Data dir: ${DATA_DIR}"
+[ -n "${RAILWAY_VOLUME_MOUNT_PATH:-}" ] || echo "!! [railway] No Railway Volume detected; SQLite data will not survive redeploys."
+[ -w "$DATA_DIR" ] || echo "!! [railway] Data dir is not writable: ${DATA_DIR}"
 
 echo "==> [railway] Running database migrations (alembic upgrade head)..."
 alembic upgrade head || {
