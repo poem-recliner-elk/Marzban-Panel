@@ -14,6 +14,7 @@ export UVICORN_HOST="$HOST"
 export UVICORN_PORT="$PORT"
 DATA_DIR="${RAILWAY_VOLUME_MOUNT_PATH:-/var/lib/marzban}"
 mkdir -p "$DATA_DIR"
+chown -R appuser:appuser "$DATA_DIR" 2>/dev/null || true
 case "${SQLALCHEMY_DATABASE_URL:-}" in
     ""|sqlite:////code/db.sqlite3|sqlite:////var/lib/marzban/db.sqlite3)
         export SQLALCHEMY_DATABASE_URL="sqlite:///${DATA_DIR%/}/db.sqlite3"

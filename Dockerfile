@@ -76,7 +76,6 @@ RUN chmod +x /code/start-railway.sh \
 RUN useradd -m -u 1000 appuser \
     && mkdir -p /code/data /var/lib/marzban \
     && chown -R appuser:appuser /code /var/lib/marzban
-USER appuser
 
 EXPOSE 8000
 
