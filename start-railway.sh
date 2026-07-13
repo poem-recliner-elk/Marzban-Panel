@@ -12,7 +12,7 @@ export HOST="0.0.0.0"
 export PORT="${PORT:-8000}"
 export UVICORN_HOST="$HOST"
 export UVICORN_PORT="$PORT"
-export SQLALCHEMY_DATABASE_URL="${SQLALCHEMY_DATABASE_URL:-sqlite:////code/db.sqlite3}"
+export SQLALCHEMY_DATABASE_URL="${SQLALCHEMY_DATABASE_URL:-sqlite:////var/lib/marzban/db.sqlite3}"
 
 echo "==> [railway] Marzban panel starting on ${HOST}:${PORT}"
 

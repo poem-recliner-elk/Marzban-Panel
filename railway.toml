@@ -14,4 +14,4 @@ restartPolicyMaxRetries = 10
 [env]
 XRAY_EXECUTABLE_PATH = "/usr/local/bin/xray"
 XRAY_ASSETS_PATH = "/usr/local/share/xray"
-SQLALCHEMY_DATABASE_URL = "sqlite:////code/db.sqlite3"
+SQLALCHEMY_DATABASE_URL = "sqlite:////var/lib/marzban/db.sqlite3"
