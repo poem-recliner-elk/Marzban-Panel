@@ -49,7 +49,7 @@ ENV PYTHONUNBUFFERED=1 \
     PYTHON_LIB_PATH=/usr/local/lib/python3.12/site-packages \
     XRAY_EXECUTABLE_PATH=/usr/local/bin/xray \
     XRAY_ASSETS_PATH=/usr/local/share/xray \
-    SQLALCHEMY_DATABASE_URL=sqlite:////code/db.sqlite3 \
+    SQLALCHEMY_DATABASE_URL=sqlite:////var/lib/marzban/db.sqlite3 \
     TZ=UTC
 
 WORKDIR /code
@@ -76,7 +76,6 @@ RUN chmod +x /code/start-railway.sh \
 RUN useradd -m -u 1000 appuser \
     && mkdir -p /code/data /var/lib/marzban \
     && chown -R appuser:appuser /code /var/lib/marzban
-USER appuser
 
 EXPOSE 8000
 
